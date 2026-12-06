@@ -13,5 +13,5 @@ public interface IEmailTemplateService
     /// <param name="emailTemplateId">ID of the email template.</param>
     /// <param name="model">Optional model used as replacements in the email template.</param>
     /// <returns>Rendered email template.</returns>
-    Task<string> RenderEmailTemplateAsync(string emailTemplateId, object model = null);
+    Task<string> RenderEmailTemplateAsync(string emailTemplateId, object? model = null);
 }

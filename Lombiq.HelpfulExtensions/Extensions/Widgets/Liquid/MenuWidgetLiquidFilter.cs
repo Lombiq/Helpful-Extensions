@@ -126,7 +126,7 @@ public class MenuWidgetLiquidFilter : ILiquidFilter
             }
         }
 
-        public static JsonSerializerOptions Add(IStringLocalizer stringLocalizer, JsonSerializerOptions options = null)
+        public static JsonSerializerOptions Add(IStringLocalizer stringLocalizer, JsonSerializerOptions? options = null)
         {
             options ??= new JsonSerializerOptions(JsonSerializerOptions.Default);
             options.Converters.RemoveAll(converter => converter is JsonConverter<LocalizedString>);
