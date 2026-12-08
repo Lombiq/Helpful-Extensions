@@ -24,8 +24,8 @@ public static class ContentSetsTestCaseUITestContextExtensions
         {
             var contentItem = context.Get(By.ClassName("content-set-example"));
 
-            contentItem.Get(By.TagName("h1")).Text.Trim().ShouldBe(title);
-            contentItem.Get(By.ClassName("content-set-example-body")).Text.Trim().ShouldBe(body);
+            contentItem.Get(By.TagName("h1")).ShouldNotBeNull().Text.Trim().ShouldBe(title);
+            contentItem.Get(By.ClassName("content-set-example-body")).ShouldNotBeNull().Text.Trim().ShouldBe(body);
 
             contentItem
                 .GetAll(byLink)
