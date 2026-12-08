@@ -12,8 +12,8 @@ public record GetSupportedOptionsContext(
 {
     public ContentItem ContentItem => ContentSetPart?.ContentItem;
 
-    public IDictionary<string, object> ToDictionary() =>
-        new Dictionary<string, object>
+    public IDictionary<string, object?> ToDictionary() =>
+        new Dictionary<string, object?>
         {
             // We create a new type here to avoid circular references which break JSON serialization.
             [nameof(Definition)] = Definition == null ? null : new

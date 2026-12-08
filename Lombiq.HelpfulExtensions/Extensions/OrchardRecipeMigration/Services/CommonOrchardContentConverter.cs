@@ -20,7 +20,7 @@ public class CommonOrchardContentConverter : IOrchardContentConverter
 
     public Task ImportAsync(XElement element, ContentItem contentItem)
     {
-        bool HasElementAttribute(string elementName, string attributeName, out string value)
+        bool HasElementAttribute(string elementName, string attributeName, out string? value)
         {
             value = element.Element(elementName)?.Attribute(attributeName)?.Value.Trim();
             return !string.IsNullOrWhiteSpace(value);
