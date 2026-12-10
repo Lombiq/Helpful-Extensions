@@ -33,7 +33,7 @@ public static class EmailSenderShellScopeExtensions
             if (!result.Succeeded)
             {
                 var logger = scope.ServiceProvider.GetRequiredService<ILogger<ShellScope>>();
-                logger.LogError("Email sending was unsuccessful: {Error}", result.Errors.Select(error => error.ToString()).Join());
+                logger.LogError("Email sending was unsuccessful: {Error}", result.Errors.SelectWhere(error => error.ToString()).Join());
             }
         });
 }
