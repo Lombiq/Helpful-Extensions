@@ -1,5 +1,3 @@
-#nullable enable
-
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Views;
 using System.Collections.Generic;

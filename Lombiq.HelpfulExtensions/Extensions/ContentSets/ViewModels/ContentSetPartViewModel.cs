@@ -15,14 +15,14 @@ namespace Lombiq.HelpfulExtensions.Extensions.ContentSets.ViewModels;
 
 public class ContentSetPartViewModel
 {
-    public string ContentSet { get; set; }
-    public string Key { get; set; }
+    public string ContentSet { get; set; } = string.Empty;
+    public string Key { get; set; } = string.Empty;
 
     [BindNever]
-    public ContentTypePartDefinition Definition { get; set; }
+    public ContentTypePartDefinition? Definition { get; set; }
 
     [BindNever]
-    public ContentSetPart ContentSetPart { get; set; }
+    public ContentSetPart? ContentSetPart { get; set; }
 
     [BindNever]
     public IEnumerable<ContentSetLinkViewModel> MemberLinks { get; set; } = [];
