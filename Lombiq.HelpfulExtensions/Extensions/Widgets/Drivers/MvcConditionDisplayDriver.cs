@@ -66,7 +66,7 @@ public sealed class MvcConditionDisplayDriver : ConditionDisplayDriver<MvcCondit
     {
         IHtmlContentBuilder summaryHint = new HtmlContentBuilder();
 
-        static IHtmlContentBuilder AppendIfNotEmpty(IHtmlContentBuilder summaryHint, string value, IHtmlContent label) =>
+        static IHtmlContentBuilder AppendIfNotEmpty(IHtmlContentBuilder summaryHint, string? value, IHtmlContent label) =>
             string.IsNullOrEmpty(value) ? summaryHint : summaryHint.AppendHtml(label).AppendHtml(" ");
 
         summaryHint = AppendIfNotEmpty(summaryHint, condition.Area, H["Area: \"{0}\"", condition.Area]);

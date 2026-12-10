@@ -23,7 +23,7 @@ public sealed class MvcConditionEvaluatorDriver : ContentDisplayDriver, IConditi
         MatchRouteValue("action", condition.Action) &&
         (!condition.OtherRouteValues.Any() || condition.OtherRouteValues.All(pair => MatchRouteValue(pair.Key, pair.Value)));
 
-    private bool MatchRouteValue(string name, string value)
+    private bool MatchRouteValue(string name, string? value)
     {
         // Ignore this match operation if the target value is not set.
         if (string.IsNullOrWhiteSpace(value)) return true;
