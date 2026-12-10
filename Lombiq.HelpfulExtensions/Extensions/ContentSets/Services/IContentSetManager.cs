@@ -31,5 +31,5 @@ public interface IContentSetManager
     /// </param>
     /// <param name="newKey">The new key of the content set item, must be unique within the set..</param>
     /// <returns>The newly created content item, or <see langword="null"/> if the source was not found.</returns>
-    Task<ContentItem> CloneContentItemAsync(string fromContentItemId, string fromPartName, string newKey);
+    Task<ContentItem?> CloneContentItemAsync(string fromContentItemId, string fromPartName, string newKey);
 }

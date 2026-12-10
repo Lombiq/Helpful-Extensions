@@ -33,7 +33,7 @@ public class MenuWidgetLiquidFilter : ILiquidFilter
         T = stringLocalizer;
     }
 
-    public async ValueTask<FluidValue> ProcessAsync(FluidValue input, FilterArguments arguments, LiquidTemplateContext context)
+    public async ValueTask<FluidValue> ProcessAsync(FluidValue? input, FilterArguments arguments, LiquidTemplateContext context)
     {
         bool noWrapper, localNav;
         string classes;
@@ -45,14 +45,14 @@ public class MenuWidgetLiquidFilter : ILiquidFilter
         var menuItems = input?.Type switch
         {
             FluidValues.String => JsonSerializer.Deserialize<IList<MenuItem>>(
-                input!.ToStringValue(),
+                input.ToStringValue(),
                 serializerOptions),
-            FluidValues.Object => input!.ToObjectValue() switch
+            FluidValues.Object => input.ToObjectValue() switch
             {
                 IEnumerable<MenuItem> enumerable => enumerable.AsList(),
                 MenuItem single => [single],
                 JsonArray jsonArray => jsonArray.ToObject<IList<MenuItem>>(serializerOptions),
-                JsonObject jsonObject => [jsonObject.ToObject<MenuItem>(serializerOptions)],
+                JsonObject jsonObject => jsonObject.ToObject<MenuItem>(serializerOptions) is { } menuItem ? [menuItem] : [],
                 _ => null,
             },
             _ => null,
@@ -71,7 +71,7 @@ public class MenuWidgetLiquidFilter : ILiquidFilter
             });
     }
 
-    private static void UpdateMenuItems(IEnumerable<MenuItem> menuItems, bool localNav, IUrlHelper urlHelper)
+    private static void UpdateMenuItems(IEnumerable<MenuItem>? menuItems, bool localNav, IUrlHelper urlHelper)
     {
         if (menuItems == null) return;
 
@@ -97,10 +97,10 @@ public class MenuWidgetLiquidFilter : ILiquidFilter
         private LocalizedStringJsonConverter(IStringLocalizer stringLocalizer) =>
             T = stringLocalizer;
 
-        public override void Write(Utf8JsonWriter writer, LocalizedString value, JsonSerializerOptions options) =>
+        public override void Write(Utf8JsonWriter writer, LocalizedString? value, JsonSerializerOptions options) =>
             writer.WriteStringValue(value?.Value);
 
-        public override LocalizedString Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        public override LocalizedString? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
             switch (reader.TokenType)
             {
@@ -108,7 +108,7 @@ public class MenuWidgetLiquidFilter : ILiquidFilter
                     return JsonSerializer.Deserialize<string>(ref reader, options) is { } text ? T[text] : null;
                 case JsonTokenType.StartObject:
                     var data = new Dictionary<string, string>(
-                        JsonSerializer.Deserialize<Dictionary<string, string>>(ref reader, options),
+                        JsonSerializer.Deserialize<Dictionary<string, string>>(ref reader, options) ?? [],
                         StringComparer.OrdinalIgnoreCase);
                     return new LocalizedString(data[nameof(LocalizedString.Name)], data[nameof(LocalizedString.Value)]);
                 case JsonTokenType.None:

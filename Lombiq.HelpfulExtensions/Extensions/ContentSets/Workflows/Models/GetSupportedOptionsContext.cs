@@ -7,10 +7,10 @@ using System.Linq;
 namespace Lombiq.HelpfulExtensions.Extensions.ContentSets.Workflows.Models;
 
 public record GetSupportedOptionsContext(
-    ContentTypePartDefinition Definition,
-    ContentSetPart ContentSetPart)
+    ContentTypePartDefinition? Definition,
+    ContentSetPart? ContentSetPart)
 {
-    public ContentItem ContentItem => ContentSetPart?.ContentItem;
+    public ContentItem? ContentItem => ContentSetPart?.ContentItem;
 
     public IDictionary<string, object?> ToDictionary() =>
         new Dictionary<string, object?>
