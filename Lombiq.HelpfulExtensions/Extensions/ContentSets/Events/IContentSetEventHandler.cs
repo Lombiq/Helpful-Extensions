@@ -20,10 +20,10 @@ public interface IContentSetEventHandler
     /// A collection of option links, or <see langword="null"/> if this even handler is not applicable for the <paramref
     /// name="part"/>.
     /// </returns>
-    Task<IEnumerable<ContentSetLinkViewModel>> GetSupportedOptionsAsync(
+    Task<IEnumerable<ContentSetLinkViewModel>?> GetSupportedOptionsAsync(
         ContentSetPart part,
         ContentTypePartDefinition definition) =>
-        Task.FromResult<IEnumerable<ContentSetLinkViewModel>>(null);
+        Task.FromResult<IEnumerable<ContentSetLinkViewModel>?>(null);
 
     /// <summary>
     /// The event triggered when a donor content item is cloned but before it's published.

@@ -137,12 +137,13 @@ public sealed class CodeGenerationDisplayDriver : ContentTypeDefinitionDisplayDr
         }
     }
 
-    private string ConvertNode(JsonNode node, int indentationDepth) =>
+    private string? ConvertNode(JsonNode? node, int indentationDepth) =>
         node switch
         {
             JsonValue jsonValue => jsonValue.ToJsonString(),
             JsonArray jsonArray => ConvertJsonArray(jsonArray, indentationDepth),
             JsonObject jsonObject => ConvertJsonObject(jsonObject, indentationDepth),
+            null => null,
             _ => throw new NotSupportedException($"Settings values of type {node.GetType()} are not supported."),
         };
 
@@ -150,7 +151,10 @@ public sealed class CodeGenerationDisplayDriver : ContentTypeDefinitionDisplayDr
     {
         var indentation = new string(' ', indentationDepth + IndentationDepth);
 
-        var items = jArray.Select(item => ConvertNode(item, indentationDepth + (2 * IndentationDepth))).ToList();
+        var items = jArray
+            .Select(item => ConvertNode(item, indentationDepth + (2 * IndentationDepth)))
+            .OfType<string>()
+            .ToList();
 
         // If the items are formatted (for ListValueOption) then don't inject line-by-line formatting.
         if (items.Exists(item => item.ContainsOrdinalIgnoreCase(Environment.NewLine)))
@@ -207,13 +211,14 @@ public sealed class CodeGenerationDisplayDriver : ContentTypeDefinitionDisplayDr
     {
         var filteredSettings = settings
             .Where(pair => pair.Key != typeof(T).Name && pair.Value is JsonObject)
-            .Select(pair => (pair.Key, (JsonObject)pair.Value));
+            .Select(pair => (pair.Key, pair.Value as JsonObject));
 
         foreach (var (typeName, properties) in filteredSettings)
         {
-            if (properties.Count == 0) continue;
-
-            AddSettings(codeBuilder, properties, typeName, indentationDepth);
+            if (properties?.Count > 0)
+            {
+                AddSettings(codeBuilder, properties, typeName, indentationDepth);
+            }
         }
     }
 

@@ -5,6 +5,7 @@ using OrchardCore.ContentManagement;
 using OrchardCore.Html.Models;
 using OrchardCore.Title.Models;
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,7 +21,7 @@ public class CommonOrchardContentConverter : IOrchardContentConverter
 
     public Task ImportAsync(XElement element, ContentItem contentItem)
     {
-        bool HasElementAttribute(string elementName, string attributeName, out string? value)
+        bool HasElementAttribute(string elementName, string attributeName, [NotNullWhen(true)] out string? value)
         {
             value = element.Element(elementName)?.Attribute(attributeName)?.Value.Trim();
             return !string.IsNullOrWhiteSpace(value);
@@ -83,7 +84,7 @@ public class CommonOrchardContentConverter : IOrchardContentConverter
     {
         if (parentElement.Element("CommonPart") is not { } commonPart) return;
 
-        string Attribute(string name) => commonPart.Attribute(name)?.Value;
+        string? Attribute(string name) => commonPart.Attribute(name)?.Value;
 
         DateTime? Date(string name) => DateTime.TryParse(
             Attribute(name),

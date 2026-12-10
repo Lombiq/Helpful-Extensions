@@ -20,10 +20,12 @@
     }
     else
     {
-        var url = Orchard.Action<ContentSetController>(controller => controller.Create(
-            contentSetPart.ContentItem.ContentItemId,
-            definition.Name,
-            link.Key));
+        var url = contentSetPart == null || definition == null
+            ? null
+            : Orchard.Action<ContentSetController>(controller => controller.Create(
+                contentSetPart.ContentItem.ContentItemId,
+                definition.Name,
+                link.Key));
         <a class="dropdown-item btn-sm" href="@url" title="@T["Create {0}", link.DisplayText]">
             <i class="fa-solid fa-plus" aria-hidden="true"></i> @link.DisplayText
         </a>

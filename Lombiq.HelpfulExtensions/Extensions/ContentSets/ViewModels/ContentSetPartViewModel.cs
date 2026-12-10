@@ -36,7 +36,7 @@ public class ContentSetPartViewModel
             .Settings?
             .GetMaybe(nameof(ContentTypePartSettings))?
             .ToObject<ContentTypePartSettings>()?
-            .DisplayName ?? Definition?.Name;
+            .DisplayName ?? Definition?.Name ?? string.Empty;
 
     public async ValueTask InitializeAsync(
         IContentSetManager contentSetManager,
@@ -53,7 +53,10 @@ public class ContentSetPartViewModel
         IsNew = isNew;
 
         var existingContentItems = (await contentSetManager.GetContentItemsAsync(part.ContentSet))
-            .ToDictionary(item => item.Get<ContentSetPart>(definition.Name)?.Key);
+            .SelectWhere(
+                item => (item.Get<ContentSetPart>(definition.Name)?.Key, Item: item),
+                pair => !string.IsNullOrEmpty(pair.Key))
+            .ToDictionary(pair => pair.Key!, pair => pair.Item);
 
         var options = new Dictionary<string, ContentSetLinkViewModel>
         {
@@ -96,4 +99,4 @@ public class ContentSetPartViewModel
     }
 }
 
-public record ContentSetLinkViewModel(bool IsDeleted, string DisplayText, string ContentItemId, string Key);
+public record ContentSetLinkViewModel(bool IsDeleted, string DisplayText, string? ContentItemId, string Key);

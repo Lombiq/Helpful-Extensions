@@ -25,10 +25,9 @@ public class UserOrchardContentConverter : IOrchardUserConverter
 
     public async Task ImportAsync(XElement element)
     {
-        if (element.Element("UserPart") is not { } userPart)
-            return;
+        if (element.Element("UserPart") is not { } userPart) return;
 
-        var roles = element.Element("UserRolesPart").Attribute("Roles")?.Value;
+        var roles = element.Element("UserRolesPart")?.Attribute("Roles")?.Value;
         var rolesList = string.IsNullOrEmpty(roles) ? new List<string>() : [.. roles.Split(',')];
 
         await _userService.CreateUserAsync(
@@ -42,7 +41,5 @@ public class UserOrchardContentConverter : IOrchardUserConverter
             },
             GenerateRandomPassword(32),
             (_, message) => _logger.LogError("User creation failed: \"{Message}\"", message));
-
-        return;
     }
 }
