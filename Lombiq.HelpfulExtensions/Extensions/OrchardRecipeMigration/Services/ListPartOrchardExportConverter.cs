@@ -21,11 +21,11 @@ public class ListPartOrchardExportConverter : IOrchardExportConverter
             .SelectWhere(
                 item => (Item: item, Ids: item.GetOrCreate<OrchardIds>()),
                 pair => !string.IsNullOrEmpty(pair.Ids.ExportId) && !string.IsNullOrEmpty(pair.Ids.Parent))
-            .ToDictionary(item => item.Ids.ExportId);
+            .ToDictionary(item => item.Ids.ExportId!);
 
         foreach (var (item, ids) in itemsById.Values)
         {
-            if (!itemsById.TryGetValue(ids.Parent, out var parentPair) || !parentPair.Item.Has<ListPart>()) continue;
+            if (ids.Parent == null || !itemsById.TryGetValue(ids.Parent, out var parentPair) || !parentPair.Item.Has<ListPart>()) continue;
 
             item.Alter<ContainedPart>(part =>
             {
