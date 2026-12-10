@@ -4,7 +4,6 @@ using Microsoft.Extensions.Logging;
 using OrchardCore.Email;
 using OrchardCore.Environment.Shell.Scope;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Lombiq.HelpfulExtensions.Extensions.Emails.Extensions;
 
