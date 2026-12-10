@@ -153,7 +153,7 @@ public sealed class CodeGenerationDisplayDriver : ContentTypeDefinitionDisplayDr
 
         var items = jArray
             .Select(item => ConvertNode(item, indentationDepth + (2 * IndentationDepth)))
-            .OfType<string>()
+            .NotNull()
             .ToList();
 
         // If the items are formatted (for ListValueOption) then don't inject line-by-line formatting.

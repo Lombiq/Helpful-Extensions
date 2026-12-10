@@ -69,7 +69,7 @@ public class ContentSetPartViewModel
 
         var supportedOptions = (await contentSetEventHandlers.AwaitEachAsync(item => item.GetSupportedOptionsAsync(part, definition)))
             .SelectMany(links => links ?? [])
-            .OfType<ContentSetLinkViewModel>();
+            .NotNull();
         options.AddRange(supportedOptions, link => link.Key);
 
         // Ensure the existing content item IDs are applied to the supported option links.
