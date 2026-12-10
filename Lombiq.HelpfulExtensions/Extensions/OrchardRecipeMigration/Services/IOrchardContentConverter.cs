@@ -26,7 +26,7 @@ public interface IOrchardContentConverter
     /// langword="null"/>, <see cref="IContentManager.NewAsync"/> is used with the <paramref name="element"/>'s <see
     /// cref="XElement.Name"/> as the content type.
     /// </summary>
-    Task<ContentItem> CreateContentItemAsync(XElement element) => Task.FromResult<ContentItem>(null);
+    Task<ContentItem?> CreateContentItemAsync(XElement element) => Task.FromResult<ContentItem?>(null);
 
     /// <summary>
     /// Processes further content in the <paramref name="element"/> to fill the <paramref name="contentItem"/>.
