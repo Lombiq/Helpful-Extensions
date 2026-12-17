@@ -44,5 +44,5 @@ internal static class GeneratedMigrationCodes
         );
         """;
 
-    public static void ShouldBePage(string actual) => actual.ShouldBeByLine(Page);
+    public static void ShouldBePage(string? actual) => actual.ShouldNotBeNull().ShouldBeByLine(Page);
 }

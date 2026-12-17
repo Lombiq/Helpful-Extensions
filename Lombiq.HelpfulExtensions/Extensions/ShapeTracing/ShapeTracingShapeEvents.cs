@@ -21,7 +21,7 @@ internal sealed class ShapeTracingShapeEvents : IShapeDisplayEvents
 
     public Task DisplayedAsync(ShapeDisplayContext context)
     {
-        if (!_hca.HttpContext.IsDevelopment()) return Task.CompletedTask;
+        if (_hca.HttpContext?.IsDevelopment() != true) return Task.CompletedTask;
 
         // We could also use _orchardHelper.ConsoleLog(context.Shape) here but that causes an OutOfMemoryException.
 

@@ -16,7 +16,7 @@ public class ShapeBasedEmailTemplateService : IEmailTemplateService
         _shapeRenderer = shapeRenderer;
     }
 
-    public async Task<string> RenderEmailTemplateAsync(string emailTemplateId, object model = null)
+    public async Task<string> RenderEmailTemplateAsync(string emailTemplateId, object? model = null)
     {
         ExceptionHelpers.ThrowIfNull(emailTemplateId, nameof(emailTemplateId));
 

@@ -7,6 +7,6 @@ namespace Lombiq.HelpfulExtensions.Extensions.OrchardRecipeMigration.Models;
 /// </summary>
 public class OrchardIds : ContentPart
 {
-    public string ExportId { get; set; }
-    public string Parent { get; set; }
+    public string? ExportId { get; set; }
+    public string? Parent { get; set; }
 }
