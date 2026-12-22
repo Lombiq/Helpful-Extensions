@@ -6,6 +6,7 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Text;
@@ -137,6 +138,7 @@ public sealed class CodeGenerationDisplayDriver : ContentTypeDefinitionDisplayDr
         }
     }
 
+    [return: NotNullIfNotNull(nameof(node))]
     private string? ConvertNode(JsonNode? node, int indentationDepth) =>
         node switch
         {
