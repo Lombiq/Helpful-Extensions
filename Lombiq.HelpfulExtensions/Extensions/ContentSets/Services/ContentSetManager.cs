@@ -36,7 +36,7 @@ public class ContentSetManager : IContentSetManager
     public async Task<IEnumerable<ContentItem>> GetContentItemsAsync(string setId) =>
         await _contentManager.GetAsync((await GetIndexAsync(setId)).Select(index => index.ContentItemId));
 
-    public async Task<ContentItem> CloneContentItemAsync(string fromContentItemId, string fromPartName, string newKey)
+    public async Task<ContentItem?> CloneContentItemAsync(string fromContentItemId, string fromPartName, string newKey)
     {
         if (string.IsNullOrEmpty(fromPartName)) fromPartName = nameof(ContentSetPart);
 

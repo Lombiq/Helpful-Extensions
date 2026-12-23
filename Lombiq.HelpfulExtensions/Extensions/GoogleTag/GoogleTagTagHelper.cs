@@ -9,10 +9,10 @@ namespace Lombiq.HelpfulExtensions.Extensions.GoogleTag;
 public class GoogleTagTagHelper : ShapeTagHelperBase<GoogleTagViewModel>
 {
     [HtmlAttributeName("property-id")]
-    public string PropertyId { get; set; }
+    public string? PropertyId { get; set; }
 
     [HtmlAttributeName("cookie-domain")]
-    public string CookieDomain { get; set; }
+    public string? CookieDomain { get; set; }
 
     public GoogleTagTagHelper(IDisplayHelper displayHelper, IShapeFactory shapeFactory)
         : base(displayHelper, shapeFactory)

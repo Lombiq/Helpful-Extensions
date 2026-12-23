@@ -7,7 +7,7 @@ public class ContentSetPart : ContentPart
 {
     public const string Default = nameof(Default);
 
-    public string ContentSet { get; set; }
+    public string ContentSet { get; set; } = string.Empty;
     public string Key { get; set; } = Default;
 
     [JsonIgnore]

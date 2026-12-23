@@ -97,7 +97,7 @@ public class OrchardExportToRecipeConverter : IOrchardExportToRecipeConverter
         };
     }
 
-    private async Task<ContentItem> CreateContentItemAsync(XElement content, List<string> contentTypes)
+    private async Task<ContentItem?> CreateContentItemAsync(XElement content, List<string> contentTypes)
     {
         foreach (var converter in _contentConverters.OrderBy(converter => converter.Order))
         {

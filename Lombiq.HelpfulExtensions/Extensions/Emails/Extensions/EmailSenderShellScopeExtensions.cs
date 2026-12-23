@@ -4,7 +4,6 @@ using Microsoft.Extensions.Logging;
 using OrchardCore.Email;
 using OrchardCore.Environment.Shell.Scope;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Lombiq.HelpfulExtensions.Extensions.Emails.Extensions;
 
@@ -33,7 +32,7 @@ public static class EmailSenderShellScopeExtensions
             if (!result.Succeeded)
             {
                 var logger = scope.ServiceProvider.GetRequiredService<ILogger<ShellScope>>();
-                logger.LogError("Email sending was unsuccessful: {Error}", result.Errors.Select(error => error.ToString()).Join());
+                logger.LogError("Email sending was unsuccessful: {Error}", result.Errors.SelectWhere(error => error.ToString()).Join());
             }
         });
 }

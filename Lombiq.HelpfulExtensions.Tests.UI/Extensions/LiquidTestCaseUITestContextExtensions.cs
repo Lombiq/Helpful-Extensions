@@ -20,6 +20,6 @@ public static class LiquidTestCaseUITestContextExtensions
         // Test the "ifnotempty" feature. If the evaluation works, we should see "HELLO![ FOO BAR true ]" with other
         // parts omitted (i.e. it shouldn't be "HELLO![ empty whitespace1 whitespace2 FOO BAR true false null empty ]").
         await context.GoToRelativeUrlAsync("/liquid-demo/ifnotempty");
-        context.Get(By.Id("demo-value")).GetTextTrimmed().ShouldBe("HELLO![ FOO BAR true ]");
+        context.GetText(By.Id("demo-value")).ShouldBe("HELLO![ FOO BAR true ]");
     }
 }

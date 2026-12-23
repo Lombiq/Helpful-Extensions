@@ -9,19 +9,19 @@ namespace Lombiq.HelpfulExtensions.Extensions.SimpleIcons;
 public class SimpleIconTagHelper : ShapeTagHelperBase<SimpleIconViewModel>
 {
     [HtmlAttributeName("source")]
-    public string Source { get; set; }
+    public string? Source { get; set; }
 
     [HtmlAttributeName("icon-classes")]
-    public string IconClasses { get; set; }
+    public string? IconClasses { get; set; }
 
     [HtmlAttributeName("label-classes")]
-    public string LabelClasses { get; set; }
+    public string? LabelClasses { get; set; }
 
     [HtmlAttributeName("size")]
     public int Size { get; set; }
 
     [HtmlAttributeName("title")]
-    public string Title { get; set; }
+    public string? Title { get; set; }
 
     [HtmlAttributeName("show-label")]
     public bool ShowLabel { get; set; }
