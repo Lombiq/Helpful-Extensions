@@ -36,7 +36,7 @@ public static class FlowsTestCaseUITestContextExtensions
         WidgetHelpers.AddWidgetToPageFlow(context, WidgetTypes.Html);
 
         // To show toolbar.
-        new Actions(context.Driver.ShouldNotBeNull())
+        new Actions(context.Driver)
             .MoveToElement(context.Get(By.XPath(WidgetEditorHeader)))
             .Build()
             .Perform();
