@@ -85,11 +85,10 @@ public class CommonOrchardContentConverter : IOrchardContentConverter
 
         string Attribute(string name) => commonPart.Attribute(name)?.Value;
 
-        DateTime? Date(string name) => DateTime.TryParse(
-            Attribute(name),
-            CultureInfo.CurrentCulture,
-            DateTimeStyles.None,
-            out var date) ? date : null;
+        DateTime? Date(string name) =>
+            DateTime.TryParse(Attribute(name), CultureInfo.CurrentCulture, DateTimeStyles.None, out var date)
+                ? date
+                : null;
 
         if (Attribute("Owner")?.Replace("/User.UserName=", string.Empty) is { } owner)
         {

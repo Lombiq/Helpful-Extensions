@@ -91,7 +91,7 @@ public class ContentSetPartViewModel
                 .Where(link => link.Key != Key && link.ContentItemId != part.ContentItem.ContentItemId)
                 .OrderBy(link => string.IsNullOrEmpty(link.ContentItemId) ? 1 : 0)
                 .ThenBy(link => link.IsDeleted ? 1 : 0)
-                .ThenBy(link => link.DisplayText)
+                .ThenBy(link => link.DisplayText),
         ];
     }
 }

@@ -45,9 +45,9 @@ public class MenuWidgetLiquidFilter : ILiquidFilter
         var menuItems = input?.Type switch
         {
             FluidValues.String => JsonSerializer.Deserialize<IList<MenuItem>>(
-                input!.ToStringValue(),
+                input.ToStringValue(),
                 serializerOptions),
-            FluidValues.Object => input!.ToObjectValue() switch
+            FluidValues.Object => input.ToObjectValue() switch
             {
                 IEnumerable<MenuItem> enumerable => enumerable.AsList(),
                 MenuItem single => [single],
