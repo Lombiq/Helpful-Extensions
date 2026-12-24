@@ -16,19 +16,21 @@ public record GetSupportedOptionsContext(
         new Dictionary<string, object>
         {
             // We create a new type here to avoid circular references which break JSON serialization.
-            [nameof(Definition)] = Definition == null ? null : new
-            {
-                Definition.Name,
-                Definition.Settings,
-                PartDefinition = new
+            [nameof(Definition)] = Definition == null
+                ? null
+                : new
                 {
-                    Definition.PartDefinition.Name,
-                    Definition.PartDefinition.Settings,
-                    Fields = Definition.PartDefinition.Fields
-                        .Select(field => new { field.Name, field.Settings, field.FieldDefinition })
-                        .ToList(),
+                    Definition.Name,
+                    Definition.Settings,
+                    PartDefinition = new
+                    {
+                        Definition.PartDefinition.Name,
+                        Definition.PartDefinition.Settings,
+                        Fields = Definition.PartDefinition.Fields
+                            .Select(field => new { field.Name, field.Settings, field.FieldDefinition })
+                            .ToList(),
+                    },
                 },
-            },
             [nameof(ContentSetPart)] = ContentSetPart,
             [nameof(ContentItem)] = ContentItem,
         };

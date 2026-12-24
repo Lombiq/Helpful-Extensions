@@ -29,6 +29,6 @@ public static class PrismLanguageNames
         typeof(PrismLanguageNames)
             .GetFields(BindingFlags.Public | BindingFlags.Static)
             .Where(fieldInfo => fieldInfo.IsLiteral && fieldInfo.FieldType == typeof(string))
-            .Select(fieldInfo => (string)fieldInfo.GetRawConstantValue()!)
+            .Select(fieldInfo => (string)fieldInfo.GetRawConstantValue())
             .ToArray();
 }

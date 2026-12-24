@@ -15,7 +15,7 @@ public class GraphMetadataOrchardContentConverter : IOrchardContentConverter
     public Task ImportAsync(XElement element, ContentItem contentItem)
     {
         contentItem.ContentItemId = ToContentItemId(
-            element.Element(GraphMetadata)!.Attribute("NodeId")?.Value,
+            element.Element(GraphMetadata).Attribute("NodeId")?.Value,
             element);
 
         return Task.CompletedTask;
