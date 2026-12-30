@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 
 namespace Lombiq.HelpfulExtensions.Extensions.Trumbowyg.Constants;
 
@@ -25,10 +23,14 @@ public static class PrismLanguageNames
     public const string Regex = nameof(Regex);
     public const string Powershell = nameof(Powershell);
 
-    public static readonly IReadOnlyList<string> AllLanguage =
-        typeof(PrismLanguageNames)
-            .GetFields(BindingFlags.Public | BindingFlags.Static)
-            .Where(fieldInfo => fieldInfo.IsLiteral && fieldInfo.FieldType == typeof(string))
-            .Select(fieldInfo => (string)fieldInfo.GetRawConstantValue())
-            .ToArray();
+    public static readonly IReadOnlyList<string> AllLanguage = [
+        Csharp,
+        Docker,
+        Json,
+        Markdown,
+        Sql,
+        Liquid,
+        Regex,
+        Powershell,
+    ];
 }

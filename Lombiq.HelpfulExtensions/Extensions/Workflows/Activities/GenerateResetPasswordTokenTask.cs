@@ -75,11 +75,13 @@ public class GenerateResetPasswordTokenTask : TaskActivity
 
         var generatedToken = await _userManager.GeneratePasswordResetTokenAsync(user);
         user.ResetToken = Convert.ToBase64String(Encoding.UTF8.GetBytes(generatedToken));
-        var resetPasswordUrl = _hca.HttpContext == null ? null : _linkGenerator.GetUriByAction(
-            _hca.HttpContext,
-            "ResetPassword",
-            "ResetPassword",
-            new { area = UserConstants.Features.Users, code = user.ResetToken });
+        var resetPasswordUrl = _hca.HttpContext == null
+            ? null
+            : _linkGenerator.GetUriByAction(
+                _hca.HttpContext,
+                "ResetPassword",
+                "ResetPassword",
+                new { area = UserConstants.Features.Users, code = user.ResetToken });
 
         workflowContext.LastResult = new GenerateResetPasswordTokenResult
         {
