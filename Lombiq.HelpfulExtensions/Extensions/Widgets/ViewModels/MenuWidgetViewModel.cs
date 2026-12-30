@@ -16,7 +16,7 @@ public class MenuWidgetViewModel
     {
     }
 
-    public MenuWidgetViewModel(bool noWrapper, IEnumerable<MenuItem> menuItems)
+    public MenuWidgetViewModel(bool noWrapper, IEnumerable<MenuItem>? menuItems)
     {
         NoWrapper = noWrapper;
         MenuItems = menuItems ?? [];

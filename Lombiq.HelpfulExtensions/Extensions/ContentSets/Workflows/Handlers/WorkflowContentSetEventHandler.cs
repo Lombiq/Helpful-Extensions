@@ -30,11 +30,11 @@ public class WorkflowContentSetEventHandler : IContentSetEventHandler
         _workflowTypeStore = workflowTypeStore;
     }
 
-    public async Task<IEnumerable<ContentSetLinkViewModel>> GetSupportedOptionsAsync(
+    public async Task<IEnumerable<ContentSetLinkViewModel?>?> GetSupportedOptionsAsync(
         ContentSetPart part,
         ContentTypePartDefinition definition)
     {
-        var links = new List<ContentSetLinkViewModel>();
+        var links = new List<ContentSetLinkViewModel?>();
 
         var values = new GetSupportedOptionsContext(definition, part).ToDictionary();
 
@@ -60,10 +60,10 @@ public class WorkflowContentSetEventHandler : IContentSetEventHandler
                 case IEnumerable<object> collection when
                     collection.CastWhere<ExpandoObject>().ToList() is { } objects &&
                     objects.Count != 0:
-                    links.AddRange(SerializeAndDeserialize<IEnumerable<ContentSetLinkViewModel>>(objects));
+                    links.AddRange(SerializeAndDeserialize<IEnumerable<ContentSetLinkViewModel>>(objects) ?? []);
                     break;
                 case string json when !string.IsNullOrWhiteSpace(json):
-                    links.AddRange(JsonSerializer.Deserialize<List<ContentSetLinkViewModel>>(json));
+                    links.AddRange(JsonSerializer.Deserialize<List<ContentSetLinkViewModel>>(json) ?? []);
                     break;
                 default: continue;
             }
@@ -82,6 +82,6 @@ public class WorkflowContentSetEventHandler : IContentSetEventHandler
             $"{nameof(WorkflowContentSetEventHandler)}.{nameof(CreatingAsync)}" +
             $"({content.ContentItemId}, {definition.Name}, {contentSet}, {newKey})");
 
-    private static T SerializeAndDeserialize<T>(object source) =>
+    private static T? SerializeAndDeserialize<T>(object source) =>
         JNode.FromObject(source).ToObject<T>();
 }

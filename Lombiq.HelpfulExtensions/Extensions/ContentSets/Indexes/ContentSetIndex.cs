@@ -10,11 +10,11 @@ namespace Lombiq.HelpfulExtensions.Extensions.ContentSets.Indexes;
 
 public class ContentSetIndex : MapIndex
 {
-    public string ContentItemId { get; set; }
-    public string PartName { get; set; }
+    public string? ContentItemId { get; set; }
+    public string? PartName { get; set; }
     public bool IsPublished { get; set; }
-    public string ContentSet { get; set; }
-    public string Key { get; set; }
+    public string? ContentSet { get; set; }
+    public string? Key { get; set; }
 
     public static ContentSetIndex FromPart(ContentSetPart part, string partName) =>
         new()

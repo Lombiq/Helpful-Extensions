@@ -1,6 +1,6 @@
 @model Lombiq.HelpfulExtensions.Extensions.ContentSets.ViewModels.ContentSetPartViewModel
 
-<p>@T["Information about the \"{0}\" content set part.", Model.Definition.Name]</p>
+<p>@T["Information about the \"{0}\" content set part.", Model.Definition?.Name ?? string.Empty]</p>
 
 <fieldset asp-for="Key" label="@T["Key"]" readonly="true"></fieldset>
 

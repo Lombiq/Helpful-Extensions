@@ -23,7 +23,7 @@ public abstract class ConditionDisplayDriver<TCondition> : DisplayDriver<Conditi
     protected abstract ConditionViewModel GetConditionViewModel(TCondition condition);
     protected abstract IDisplayResult GetEditor(TCondition model);
 
-    private ShapeResult InitializeDisplayType(string displayType, TCondition model, string shapeTypeSuffix = null) =>
+    private ShapeResult InitializeDisplayType(string displayType, TCondition model, string? shapeTypeSuffix = null) =>
         Initialize<ConditionViewModel>(
                 string.Join('_', new[] { "Condition", "Fields", displayType, shapeTypeSuffix }.WhereNot(string.IsNullOrEmpty)),
                 target => GetConditionViewModel(model).CopyTo(target))

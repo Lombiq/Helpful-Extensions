@@ -46,10 +46,10 @@ public static class CodeGenerationTestCaseUITestContextExtensions
                 context.Get(By.CssSelector("#generated-migration-code-container.collapse.show"));
 
                 // Checking the first line of the CodeMirror editor.
-                context.Get(By.CssSelector(".CodeMirror-line .cm-variable")).Text.ShouldBe("_contentDefinitionManager");
-                context.Get(By.CssSelector(".CodeMirror-line .cm-property")).Text
+                context.GetText(By.CssSelector(".CodeMirror-line .cm-variable")).ShouldBe("_contentDefinitionManager");
+                context.GetText(By.CssSelector(".CodeMirror-line .cm-property"))
                     .ShouldBe(nameof(ContentDefinitionManagerExtensions.AlterTypeDefinitionAsync));
-                context.Get(By.CssSelector(".CodeMirror-line .cm-string")).Text.ShouldBe("\"Page\"");
+                context.GetText(By.CssSelector(".CodeMirror-line .cm-string")).ShouldBe("\"Page\"");
 
                 return true;
             }

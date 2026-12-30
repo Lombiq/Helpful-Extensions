@@ -21,7 +21,7 @@ public sealed class AdminMenu : INavigationProvider
 
     public ValueTask BuildNavigationAsync(string name, NavigationBuilder builder)
     {
-        if (!name.EqualsOrdinalIgnoreCase("admin")) return ValueTask.CompletedTask;
+        if (_hca.HttpContext == null || !name.EqualsOrdinalIgnoreCase("admin")) return ValueTask.CompletedTask;
 
         builder.Add(T["Tools"], tools => tools
             .Add(T["Deployments"], deployments => deployments

@@ -15,7 +15,7 @@ public sealed class AdditionalStylingPartDisplay : ContentDisplayDriver
                 viewModel => PopulateViewModel(model, viewModel))
             .PlaceInZone("Footer", 3);
 
-    public override async Task<IDisplayResult> UpdateAsync(ContentItem model, UpdateEditorContext context)
+    public override async Task<IDisplayResult?> UpdateAsync(ContentItem model, UpdateEditorContext context)
     {
         if (!model.Has<AdditionalStylingPart>()) return null;
 

@@ -15,7 +15,7 @@ public static class TrumbowygBlogPostsTestCaseUITestContextExtensions
     public static async Task TestTrumbowygBlogPostsFeatureAsync(this UITestContext context)
     {
         void AssertCodeSnippetIsHighlighted() =>
-            context.Get(By.CssSelector("code.language-clike")).Text.ShouldStartWith("Console");
+            context.GetText(By.CssSelector("code.language-clike")).ShouldStartWith("Console");
 
         await context.EnableFeatureDirectlyAsync(FeatureIds.TrumbowygBlogPosts);
         await context.ExecuteRecipeDirectlyAsync("Lombiq.HelpfulExtensions.Tests.UI.TrumbowygBlogPosts.Tests");

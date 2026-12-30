@@ -79,7 +79,7 @@ public sealed class OrchardRecipeMigrationAdminController : Controller
         try
         {
             contentItems = JsonSerializer.Deserialize<List<ContentItem>>(contentItemsJson) ?? [];
-            using var stream = file.OpenReadStream();
+            await using var stream = file.OpenReadStream();
             export = XDocument.Load(stream);
         }
         catch (Exception ex)
@@ -94,7 +94,7 @@ public sealed class OrchardRecipeMigrationAdminController : Controller
             await converter.UpdateContentItemsAsync(export, contentItems);
         }
 
-        var recipe = JObject.FromObject(new RecipeDescriptor());
+        var recipe = JObject.FromObject(new RecipeDescriptor()) ?? [];
         recipe["steps"] = new JsonArray(JObject.FromObject(new { name = "content", data = contentItems }));
         var json = recipe.ToString();
 

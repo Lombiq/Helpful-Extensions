@@ -1,4 +1,3 @@
-using Atata;
 using Lombiq.HelpfulExtensions.Tests.UI.Constants;
 using Lombiq.HelpfulExtensions.Tests.UI.Helpers;
 using Lombiq.Tests.UI.Extensions;

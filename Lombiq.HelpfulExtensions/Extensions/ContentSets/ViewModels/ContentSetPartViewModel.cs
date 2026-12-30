@@ -15,14 +15,14 @@ namespace Lombiq.HelpfulExtensions.Extensions.ContentSets.ViewModels;
 
 public class ContentSetPartViewModel
 {
-    public string ContentSet { get; set; }
-    public string Key { get; set; }
+    public string ContentSet { get; set; } = string.Empty;
+    public string Key { get; set; } = string.Empty;
 
     [BindNever]
-    public ContentTypePartDefinition Definition { get; set; }
+    public ContentTypePartDefinition? Definition { get; set; }
 
     [BindNever]
-    public ContentSetPart ContentSetPart { get; set; }
+    public ContentSetPart? ContentSetPart { get; set; }
 
     [BindNever]
     public IEnumerable<ContentSetLinkViewModel> MemberLinks { get; set; } = [];
@@ -36,7 +36,7 @@ public class ContentSetPartViewModel
             .Settings?
             .GetMaybe(nameof(ContentTypePartSettings))?
             .ToObject<ContentTypePartSettings>()?
-            .DisplayName ?? Definition?.Name;
+            .DisplayName ?? Definition?.Name ?? string.Empty;
 
     public async ValueTask InitializeAsync(
         IContentSetManager contentSetManager,
@@ -53,7 +53,10 @@ public class ContentSetPartViewModel
         IsNew = isNew;
 
         var existingContentItems = (await contentSetManager.GetContentItemsAsync(part.ContentSet))
-            .ToDictionary(item => item.Get<ContentSetPart>(definition.Name)?.Key);
+            .SelectWhere(
+                item => (item.Get<ContentSetPart>(definition.Name)?.Key, Item: item),
+                pair => !string.IsNullOrEmpty(pair.Key))
+            .ToDictionary(pair => pair.Key!, pair => pair.Item);
 
         var options = new Dictionary<string, ContentSetLinkViewModel>
         {
@@ -65,8 +68,8 @@ public class ContentSetPartViewModel
         };
 
         var supportedOptions = (await contentSetEventHandlers.AwaitEachAsync(item => item.GetSupportedOptionsAsync(part, definition)))
-            .Where(links => links != null)
-            .SelectMany(links => links);
+            .SelectMany(links => links ?? [])
+            .NotNull();
         options.AddRange(supportedOptions, link => link.Key);
 
         // Ensure the existing content item IDs are applied to the supported option links.
@@ -96,4 +99,4 @@ public class ContentSetPartViewModel
     }
 }
 
-public record ContentSetLinkViewModel(bool IsDeleted, string DisplayText, string ContentItemId, string Key);
+public record ContentSetLinkViewModel(bool IsDeleted, string DisplayText, string? ContentItemId, string Key);

@@ -29,8 +29,8 @@ public sealed class GenerateResetPasswordTokenTaskDisplayDriver : ActivityDispla
         var viewModel = await context.CreateModelAsync<GenerateResetPasswordTokenTaskViewModel>(Prefix);
 
         activity.User = new(viewModel.UserExpression);
-        activity.ResetPasswordTokenPropertyKey = viewModel.ResetPasswordTokenPropertyKey;
-        activity.ResetPasswordUrlPropertyKey = viewModel.ResetPasswordUrlPropertyKey;
+        activity.ResetPasswordTokenPropertyKey = viewModel.ResetPasswordTokenPropertyKey ?? string.Empty;
+        activity.ResetPasswordUrlPropertyKey = viewModel.ResetPasswordUrlPropertyKey ?? string.Empty;
 
         return await EditAsync(activity, context);
     }

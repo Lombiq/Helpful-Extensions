@@ -33,7 +33,7 @@ public sealed class ContentSetContentPickerFieldDisplayDriver : ContentFieldDisp
         T = stringLocalizer;
     }
 
-    public override IDisplayResult Display(
+    public override IDisplayResult? Display(
         ContentSetContentPickerField field,
         BuildFieldDisplayContext fieldDisplayContext)
     {

@@ -5,9 +5,9 @@ namespace Lombiq.HelpfulExtensions.Extensions.Widgets.ViewModels;
 
 public class ConditionViewModel
 {
-    public LocalizedHtmlString Title { get; set; }
-    public LocalizedHtmlString Description { get; set; }
-    public IHtmlContent SummaryHint { get; set; }
+    public required LocalizedHtmlString Title { get; set; }
+    public required LocalizedHtmlString Description { get; set; }
+    public required IHtmlContent SummaryHint { get; set; }
 
     public void CopyTo(ConditionViewModel target)
     {
