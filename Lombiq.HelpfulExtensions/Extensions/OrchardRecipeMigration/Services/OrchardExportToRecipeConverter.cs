@@ -82,10 +82,11 @@ public class OrchardExportToRecipeConverter : IOrchardExportToRecipeConverter
         var urlHelper = await _orchardHelper.GetUrlHelperAsync();
 
         var hasNextPage = page < totalPages;
-        var nextUrl = hasNextPage ? urlHelper.Action(
-            nameof(Convert),
-            typeof(OrchardRecipeMigrationAdminController).ControllerName(),
-            new { page = page + 1 })
+        var nextUrl = hasNextPage
+            ? urlHelper.Action(
+                nameof(Convert),
+                typeof(OrchardRecipeMigrationAdminController).ControllerName(),
+                new { page = page + 1 })
             : null;
 
         return new ConversionBatchResult
